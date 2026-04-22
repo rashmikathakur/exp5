@@ -1,0 +1,31 @@
+{
+  "name": "fullstack-mongoose-lab",
+  "version": "1.0.0",
+  "description": "Combined project for Product CRUD, Student Management MVC, and E-commerce Catalog using Express, Mongoose, and EJS",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "express",
+    "mongoose",
+    "mongodb",
+    "mvc",
+    "ejs"
+  ],
+  "author": "OpenAI",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.6.1",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

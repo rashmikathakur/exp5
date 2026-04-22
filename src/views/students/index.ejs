@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>Student Management System (MVC)</h1>
+        <p>Combined Full Stack Experiment Project</p>
+      </div>
+      <a class="btn" href="/students/new">Add Student</a>
+    </header>
+
+    <section class="info-card">
+      <h2>Included Experiments</h2>
+      <ul>
+        <li>Product CRUD Operations with Mongoose → <code>/api/products</code></li>
+        <li>Student Management System using MVC → <code>/students</code></li>
+        <li>E-commerce Catalog with nested schema and aggregation → <code>/api/catalog</code></li>
+      </ul>
+    </section>
+
+    <section class="table-card">
+      <h2>Students</h2>
+      <% if (students.length === 0) { %>
+        <p>No students found. Add your first student.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Course</th>
+              <th>Section</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% students.forEach(student => { %>
+              <tr>
+                <td><%= student.name %></td>
+                <td><%= student.email %></td>
+                <td><%= student.age %></td>
+                <td><%= student.course %></td>
+                <td><%= student.section %></td>
+                <td class="actions">
+                  <a class="btn secondary" href="/students/<%= student._id %>/edit">Edit</a>
+                  <form action="/students/<%= student._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this student?')">
+                    <button class="btn danger" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </div>
+</body>
+</html>

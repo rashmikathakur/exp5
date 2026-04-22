@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="container small-container">
+    <header class="page-header">
+      <div>
+        <h1><%= isEdit ? 'Edit Student' : 'Add Student' %></h1>
+        <p>Student Management Form</p>
+      </div>
+      <a class="btn secondary" href="/students">Back</a>
+    </header>
+
+    <% if (errors && errors.length) { %>
+      <div class="error-box">
+        <ul>
+          <% errors.forEach(error => { %>
+            <li><%= error %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form class="form-card" action="<%= formAction %>" method="POST">
+      <label>Name</label>
+      <input type="text" name="name" value="<%= student.name || '' %>" required />
+
+      <label>Email</label>
+      <input type="email" name="email" value="<%= student.email || '' %>" required />
+
+      <label>Age</label>
+      <input type="number" name="age" value="<%= student.age || '' %>" min="16" required />
+
+      <label>Course</label>
+      <input type="text" name="course" value="<%= student.course || '' %>" required />
+
+      <label>Section</label>
+      <input type="text" name="section" value="<%= student.section || 'A' %>" />
+
+      <button class="btn" type="submit"><%= isEdit ? 'Update Student' : 'Create Student' %></button>
+    </form>
+  </div>
+</body>
+</html>
